@@ -1,0 +1,10 @@
+{
+  "version": "0.24.1170",
+  "prerelease": true,
+  "sha256": "41a98930432cc0f69e49463087f1268c77030636141c646b1a2249aad97ac0fc",
+  "flashApp": {
+    "version": "0.5.142",
+    "prerelease": true,
+    "sha256": "a4e25c033cdd337f679f6b6bf042802c918f3395208dca783d4ee2bc3f3be44d"
+  }
+}

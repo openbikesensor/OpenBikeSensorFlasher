@@ -1,164 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset='utf-8'/>
-    <title>Installing OpenBikeSensor FIRMWARE_VERSION</title>
-    <style>
-        form {
-            background: #fff;
-            max-width: 85%;
-            margin: 75px auto;
-            padding: 30px;
-            border-radius: 5px;
-            text-align: center
-        }
-
-        input, button {
-            width: 100%;
-            height: 44px;
-            border-radius: 4px;
-            margin: 10px auto;
-            font-size: 15px;
-        }
-
-        input, button {
-            background: #f1f1f1;
-            border: 0;
-            padding: 0;
-            text-align: center;
-        }
-
-        body {
-            background: #3498db;
-            font-family: 'Open Sans', sans-serif;
-            font-size: 12px;
-            color: #111
-        }
-
-        h1, h2, h3 {
-            padding: 0;
-            margin: 0;
-        }
-
-        h3 {
-            padding: 10px 0;
-            margin-top: 10px;
-            margin-bottom: 10px;
-            border-top: 3px solid #3498db;
-            border-bottom: 3px solid #3498db;
-        }
-
-        h2 {
-            margin-top: 5px
-        }
-
-        hr {
-            border-top: 1px solid #CCC;
-            margin-left: 10px;
-            margin-right: 10px;
-        }
-
-        ul {
-            text-align: left;
-            line-height: 1.5;
-        }
-
-        ol {
-            text-align: left;
-            line-height: 1.5;
-        }
-
-
-    </style>
-    <script
-            type="module"
-            src="esp-web-tools/install-button.js?module"
-    ></script>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenBikeSensor · Firmware FIRMWARE_VERSION</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="installer.js"></script>
+  <script type="module" src="esp-web-tools/install-button.js"></script>
+  <script type="module" src="backup.js"></script>
+  <script type="module" src="selftest.js"></script>
 </head>
 <body>
-<form>
-    <h1>OpenBikeSensor</h1>
-    <h2>FIRMWARE_VERSION</h2>
-    <h3>Installation</h3>
-
-    <esp-web-install-button
-            manifest="manifest-obs-FIRMWARE_VERSION.json"
-    ><button slot="activate">OBS</button>
-        <span slot="unsupported" style='font-size:xx-large;color:red;font-weight:bold;'>Your browser does not support installing things on ESP devices. Use Google Chrome or Microsoft Edge.</span>
-        <span slot="not-allowed" style='font-size:xx-large;color:red;font-weight:bold;'>Ah snap, you are not allowed to use this on HTTP!</span>
-    </esp-web-install-button>
-<br/>
-    <esp-web-install-button
-            manifest="manifest-obspro-FIRMWARE_VERSION.json"
-    ><button slot="activate">OBS pro</button>
-    </esp-web-install-button>
-
-    <h3>Installation Details</h3>
-
-    <ol>
-        <li>Connect your ESP via USB to the computer.</li>
-        <li>Press OBS or OBS pro to start the installation. If you dont know OBS is right. If you are not
-            sure which port to use simply unplug the ESP and see the port appearing or disappearing. If
-            no device shows up you need to install the
-            <a href="https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers" >USB Serial
-                Drivers</a>
-        </li>
-        <li>The firmware will be installed on the ESP this will take 2 minutes.</li>
-        <li>Now the OpenBikeSensor firmware will do some
-            installation steps that again take up to 2 minutes. You can
-            follow this on the display of your OpenBikeSensor, be patient.
-        </li>
-        <li>Now you get the "Installation complete!" message. Select "next".</li>
-        <li>Pressing "Connect to Wi-Fi" lets you enter your Wi-fi credentials to bring the OpenBikeSensor
-            into your local Wi-Fi network.
-        </li>
-        <li>Enter your network name and password.</li>
-        <li>After connection you can use "Visit Device" to open up the OpenBikeSensor web ui
-            and do additional configuration. The
-            <a href="https://www.openbikesensor.org/docs/user-guide/configuration/advanced/">OpenBikeSensor
-                documentation</a> gives details.
-        </li>
-        <li>You can also peek into the internal serial output for the openBikeSensor via "Logs & Console"
-            Option" which might help for troubleshooting. This can be used also not only during
-            installation.
-        </li>
-    </ol>
-
-    <h3>Project Details</h3>
-
-    <p>Go to <a href="https://www.openbikesensor.org/">OpenBikeSensor home</a> for an overview.</p>
-
-    <h3>Licenses</h3>
-    <h4>OpenBikeSensor</h4>
-    <pre>
-Copyright (C) 2020-2024 OpenBikeSensor Contributors
-Contact: https://openbikesensor.org
-
-This file is part of the OpenBikeSensor firmware.
-
-The OpenBikeSensor firmware is free software: you can
-redistribute it and/or modify it under the terms of the GNU Lesser General
-Public License as published by the Free Software Foundation, either version
-3 of the License, or (at your option) any later version.
-
-The OpenBikeSensor Website and Documentation is distributed in the hope
-that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
-warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU Lesser General Public License for more details.
-
-You should have received a copy of the GNU Lesser General Public License
-along with the OpenBikeSensor Website and Documentation. If not, see
-&lt;http://www.gnu.org/licenses/>.
-</pre>
-
-    <h4>Used libraries and tools</h4>
-    <ul>
-        <li><a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a></li>
-        <li><a href="COPYRIGHT-ESP.html">ESP-IDF</a></li>
-        <li><a href="LICENSE-ARDUINO-ESP32.md">ESP Arduino</a></li>
-        <li><a href="LICENSE-OpenSans.txt">OpenSans</a></li>
-    </ul>
-</form>
+<main>
+  <header>
+    <img src="logo.svg" alt="" width="76" height="76">
+    <div><h1>OpenBikeSensor</h1>
+      <div class="models">Classic · Pro v2.1 · Pro v2.2/v2.3</div>
+    </div>
+    <nav><a href="?lang=en" hreflang="en">EN</a> <a href="?lang=de" hreflang="de">DE</a></nav>
+  </header>
+  <article>
+    <div id="tabs" role="tablist" aria-label="OpenBikeSensor">
+      <button role="tab" id="install-tab" aria-controls="install-panel" aria-selected="true"><span lang="en">Install</span><span lang="de">Installieren</span></button>
+      <button role="tab" id="backup-tab" aria-controls="backup-panel" aria-selected="false" tabindex="-1">Backup</button>
+      <button role="tab" id="restore-tab" aria-controls="restore-panel" aria-selected="false" tabindex="-1"><span lang="en">Restore</span><span lang="de">Wiederherstellen</span></button>
+      <button role="tab" id="test-tab" aria-controls="test-panel" aria-selected="false" tabindex="-1"><span lang="en">Self-test</span><span lang="de">Selbsttest</span></button>
+    </div>
+    <section role="tabpanel" id="install-panel" aria-labelledby="install-tab">
+      <div class="version"><h2>Firmware vFIRMWARE_VERSION</h2>
+        <a href="https://github.com/openbikesensor/OpenBikeSensorFirmware/releases/tag/vFIRMWARE_VERSION"><span lang="en">FIRMWARE_STATUS_EN</span><span lang="de">FIRMWARE_STATUS_DE</span> ↗</a>
+      </div>
+      <div class="version">Flash App vFLASH_APP_VERSION
+        <a href="https://github.com/openbikesensor/OpenBikeSensorFlash/releases/tag/vFLASH_APP_VERSION"><span lang="en">FLASH_APP_STATUS_EN</span><span lang="de">FLASH_APP_STATUS_DE</span> ↗</a>
+      </div>
+      <p lang="en">Connect your OBS with a USB data cable and select its port. Finish any recording first. If the OBS does not respond, it will restart once.</p>
+      <p lang="de">Verbinde deinen OBS mit einem USB-Datenkabel und wähle den USB-Port aus. Beende vorher die Aufzeichnung. Antwortet der OBS nicht, startet er einmal neu.</p>
+      <p lang="en">To keep your settings, leave <strong>Erase device</strong> unchecked.</p>
+      <p lang="de">Lass <strong>Erase device</strong> deaktiviert, um deine Einstellungen zu behalten.</p>
+      <esp-web-install-button manifest="manifest-obs-FIRMWARE_VERSION.json">
+        <button class="action" slot="activate"><span lang="en">Connect OpenBikeSensor</span><span lang="de">OpenBikeSensor verbinden</span></button>
+        <span slot="unsupported"><span lang="en">USB unavailable. Try Chrome or Edge on a computer.</span><span lang="de">USB nicht verfügbar. Verwende Chrome oder Edge auf einem Computer.</span></span>
+        <span slot="not-allowed"><span lang="en">Use HTTPS or localhost for USB access.</span><span lang="de">Für den USB-Zugriff ist HTTPS oder localhost erforderlich.</span></span>
+      </esp-web-install-button>
+      <details>
+        <summary><span lang="en">Installation and Wi-Fi</span><span lang="de">Installation und WLAN</span></summary>
+        <p lang="en">Choose Install and keep USB connected. After writing, the installer waits for Wi-Fi setup. Choose Next and, if offered, Connect to Wi-Fi. Select a 2.4 GHz network, then Visit Device.</p>
+        <p lang="de">Wähle Install und lass das USB-Kabel angeschlossen. Nach dem Schreiben wartet der Installer auf die WLAN-Einrichtung. Wähle Next und, falls angeboten, Connect to Wi-Fi. Wähle ein 2,4-GHz-Netz und danach Visit Device.</p>
+        <p lang="en">Wi-Fi setup missing? Hold the OBS button during startup, reconnect here and choose Connect to Wi-Fi or Change Wi-Fi. No reinstall is needed.</p>
+        <p lang="de">Die WLAN-Einrichtung fehlt? Halte beim Start den OBS-Taster gedrückt. Verbinde dich hier erneut und wähle Connect to Wi-Fi oder Change Wi-Fi. Eine Neuinstallation ist dafür nicht nötig.</p>
+      </details>
+      <details>
+        <summary><span lang="en">Can’t find the sensor?</span><span lang="de">Sensor nicht gefunden?</span></summary>
+        <p lang="en">Close serial monitors. Reconnect before flashing to identify the port. Try another data cable or check the CP210x driver. Use Logs &amp; Console for startup messages.</p>
+        <p lang="de">Schließe serielle Programme. Stecke den Sensor vor der Installation erneut ein, um den Port zu erkennen. Teste ein anderes Datenkabel oder prüfe den CP210x-Treiber. Startmeldungen findest du unter Logs &amp; Console.</p>
+        <a href="https://www.silabs.com/products/development-tools/software/usb-to-uart-bridge-vcp-drivers">CP210x USB ↗</a>
+      </details>
+    </section>
+    <section role="tabpanel" id="backup-panel" aria-labelledby="backup-tab" hidden>
+      <h2><span lang="en">Save a full backup</span><span lang="de">Komplettes Backup erstellen</span></h2>
+      <p lang="en">The OBS restarts. The installer reads all 4 MiB twice and compares the copies before downloading an .obs file. Allow about two minutes at 921600 baud.</p>
+      <p lang="de">Der OBS startet neu. Der Installer liest alle 4 MiB zweimal und vergleicht beide Kopien vor dem Download der .obs-Datei. Bei 921600 Baud dauert das etwa zwei Minuten.</p>
+      <p lang="en"><strong>Keep the file private.</strong> It includes firmware, settings and Wi-Fi passwords in unencrypted form. The SD card is excluded.</p>
+      <p lang="de"><strong>Bewahre die Datei sicher auf.</strong> Sie enthält Firmware, Einstellungen und WLAN-Passwörter im Klartext. Die SD-Karte ist ausgenommen.</p>
+      <button class="action" id="backup" disabled><span lang="en">Save backup</span><span lang="de">Backup speichern</span></button>
+      <details>
+        <summary><span lang="en">Only need the settings?</span><span lang="de">Nur Einstellungen sichern?</span></summary>
+        <p lang="en">Open Backup &amp; Restore → Download in the OBS web interface. Restore that file there as well.</p>
+        <p lang="de">Öffne in der OBS-Weboberfläche Backup &amp; Restore → Download. Diese Datei spielst du auch dort wieder ein.</p>
+      </details>
+    </section>
+    <section role="tabpanel" id="restore-panel" aria-labelledby="restore-tab" hidden>
+      <h2><span lang="en">Restore a backup</span><span lang="de">Backup wiederherstellen</span></h2>
+      <p lang="en">Choose a trusted .obs file from this sensor. The installer checks the file and device before asking you to confirm.</p>
+      <p lang="de">Wähle eine vertrauenswürdige .obs-Datei dieses Sensors. Der Installer prüft Datei und Gerät, bevor du die Wiederherstellung bestätigst.</p>
+      <label for="image"><span lang="en">Backup file</span><span lang="de">Backup-Datei</span></label>
+      <input id="image" type="file" accept=".obs">
+      <p class="warning" lang="en">Restoring replaces all firmware and settings. Keep USB and power connected through verification.</p>
+      <p class="warning" lang="de">Die Wiederherstellung überschreibt Firmware und Einstellungen vollständig. Lass USB und Stromversorgung bis zum Ende der Prüfung angeschlossen.</p>
+      <button class="action" id="restore" disabled><span lang="en">Check and restore</span><span lang="de">Prüfen und wiederherstellen</span></button>
+    </section>
+    <section role="tabpanel" id="test-panel" aria-labelledby="test-tab" hidden>
+      <h2><span lang="en">USB self-test</span><span lang="de">USB-Selbsttest</span></h2>
+      <div id="test-help">
+      <p lang="en">Finish any recording first. The OBS may restart. Live readings use USB at 115200 baud and work without Wi-Fi.</p>
+      <p lang="de">Beende zuerst die Aufzeichnung. Der OBS startet bei Bedarf neu. Die Live-Werte kommen über USB mit 115200 Baud, auch ohne WLAN.</p>
+      </div>
+      <button class="action" id="test" disabled><span lang="en">Start self-test</span><span lang="de">Selbsttest starten</span></button>
+      <output id="test-status" aria-live="polite"></output>
+      <div id="live" hidden>
+        <h3 id="board"></h3>
+        <div id="network" aria-live="polite">
+          <span><strong lang="en">Wi-Fi</strong><strong lang="de">WLAN</strong> · <span id="wifi-state"></span></span>
+          <a id="device-link" target="_blank" rel="noopener noreferrer" hidden>
+            <span lang="en">Open OBS web interface</span><span lang="de">OBS-Weboberfläche öffnen</span> ↗
+          </a>
+        </div>
+        <div class="distances">
+          <div><span lang="en">Left</span><span lang="de">Links</span><strong id="left"></strong></div>
+          <div><span lang="en">Right</span><span lang="de">Rechts</span><strong id="right"></strong></div>
+        </div>
+        <p lang="en">Move a flat object towards each sensor. Check the display and briefly press and release the OBS button.</p>
+        <p lang="de">Bewege einen flachen Gegenstand nacheinander auf beide Sensoren zu. Prüfe das Display und drücke kurz den OBS-Taster.</p>
+        <dl id="readings"></dl>
+      </div>
+    </section>
+    <div id="transfer" hidden>
+      <p id="serial-needed"><span lang="en">Use desktop Web Serial over HTTPS or localhost.</span><span lang="de">Verwende Web Serial am Computer über HTTPS oder localhost.</span></p>
+      <progress hidden max="100" aria-labelledby="status"></progress>
+      <output id="status" aria-live="polite"></output>
+    </div>
+    <footer>
+      <label for="baud"><span lang="en">Transfer speed</span><span lang="de">Übertragungsrate</span></label>
+      <select id="baud" autocomplete="off">
+        <option>115200</option><option>460800</option><option selected>921600</option>
+      </select> Baud
+    </footer>
+  </article>
+  <aside>
+    <a href="https://github.com/openbikesensor/OpenBikeSensorFirmware/releases"><span lang="en">All releases</span><span lang="de">Alle Versionen</span> ↗</a>
+    <details>
+      <summary><span lang="en">Project and licenses</span><span lang="de">Projekt und Lizenzen</span></summary>
+      <p><a href="https://www.openbikesensor.org/">OpenBikeSensor</a> firmware © 2020–2026 OpenBikeSensor Contributors · <a href="LICENSE">GNU LGPL 3+</a></p>
+      <p><a href="https://github.com/turbo-distortion/OpenBikeSensor-Logo">Logo © Lukas Betzler</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+      <a href="esptool-LICENSE.txt">esptool-js</a> · <a href="esp-web-tools/LICENSE.txt">ESP Web Tools</a> · <a href="COPYRIGHT_FILE">ESP-IDF</a> ·
+      <a href="LICENSE-ARDUINO-ESP32.md">ESP Arduino</a> · <a href="LICENSE-OpenSans.txt">Open Sans (OBS)</a> · <a href="LICENSE-OpenSans-web.txt">Open Sans (Web)</a>
+    </details>
+  </aside>
+</main>
 </body>
-</html> 
-
+</html>
