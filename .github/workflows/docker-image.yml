@@ -18,65 +18,70 @@ jobs:
       packages: write
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Log in to the Container registry
-        uses: docker/login-action@74a5d142397b4f367a81961eba4e8cd7edddf772
-        with:
-          registry: ${{ env.REGISTRY }}
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Test Improv connection retry and USB diagnostics
+        run: node --test check_improv.mjs check_diagnostics.mjs
 
-      - name: Extract metadata (tags, labels) for Docker
+      - name: Test backup and restore safeguards
+        run: node check_backup.mjs
+
+      - name: Select release channel
+        run: |
+          echo "CHANNEL=$(jq -er 'if .prerelease == false and .flashApp.prerelease == false then "main" else "preview" end' release.json)" >> "$GITHUB_ENV"
+          echo "VERSION=$(jq -er .version release.json)" >> "$GITHUB_ENV"
+
+      - name: Extract image metadata
         id: meta
-        uses: docker/metadata-action@369eb591f429131d6889c46b94e711f089e6ca96
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: type=raw,value=${{ env.CHANNEL }}
+          labels: org.opencontainers.image.version=${{ env.VERSION }}
 
-      - name: Build and push Docker image
-        uses: docker/build-push-action@0adf9959216b96bec444f325f1e493d4aa344497
+      - name: Build local image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
-          push: true
-          tags: ${{ steps.meta.outputs.tags }} ${{ env.GITHUB_RUN_NUMBER }}
+          load: true
+          tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
 
-# https://github.com/marketplace/actions/kics-github-action
+      - name: Verify the served installer
+        run: |
+          id=$(docker run --rm -d -p 127.0.0.1:8080:80 "${{ steps.meta.outputs.tags }}")
+          trap 'docker stop "$id"' EXIT
+          curl -fsS --retry 5 --retry-all-errors http://localhost:8080/ >/dev/null
+          python3 check_site.py http://localhost:8080
+
       - name: run kics Scan
-        uses: checkmarx/kics-github-action@v2.1.7
+        uses: checkmarx/kics-github-action@5452991e26981bafd49ea1b871c116e49b27fdb7 # v2.2.3
         with:
           path: '.'
           output_path: 'target'
           token: ${{ secrets.GITHUB_TOKEN }}
           ignore_on_exit: results
-          enable_comments: true
+          enable_comments: false
           output_formats: 'json,sarif'
           exclude_results: '8e46ad83d3654b892e464ca2c35178ffeb36524854e012f3ffe2b20d279372d3,36b85e90377c6b62b6936e7b79019aff616e5d6190ff0221302c43d52dd423bb,7d7ec6bcba0a320550d74abf460f9f72624bfba44fa90cd8e25a9c3a785c3582,ca2086c5bbede56ff3b793a4f3288c119ded312ad7e287f601e9d7b9e9516a29'
       - name: display kics results
         run: |
           cat target/results.json
 
-#      - name: Upload kics results to GitHub Security tab
-#        uses: github/codeql-action/upload-sarif@v2
-#        with:
-#          sarif_file: 'target/results.sarif'
-
-# https://github.com/marketplace/actions/aqua-security-trivy
-      - name: Run Trivy vulnerability scanner - table
-        uses: aquasecurity/trivy-action@master
+      - name: Scan the local image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          image-ref: '${{ steps.meta.outputs.tags }}'
-          format: 'table'
+          image-ref: ${{ steps.meta.outputs.tags }}
+          format: table
 
-#      - name: Run Trivy vulnerability scanner - sarif
-#        uses: aquasecurity/trivy-action@master
-#        with:
-#          image-ref: '${{ steps.meta.outputs.tags }}'
-#          format: 'sarif'
-#          output: 'target/trivy-results.sarif'
+      - name: Log in to the container registry
+        if: github.event_name == 'push'
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-#      - name: Upload Trivy scan results to GitHub Security tab
-#        uses: github/codeql-action/upload-sarif@v2
-#        with:
-#          sarif_file: 'target/trivy-results.sarif'
+      - name: Publish the tested image
+        if: github.event_name == 'push'
+        run: docker push "${{ steps.meta.outputs.tags }}"

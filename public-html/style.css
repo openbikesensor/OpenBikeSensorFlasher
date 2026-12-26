@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "Open Sans";
+  src: url("open-sans.woff2") format("woff2");
+  font-weight: 300 800;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+html[lang=en] [lang=de], html[lang=de] [lang=en], [hidden] { display: none }
+body { margin: 0; background: #f1f5f7; color: #172f42; font: 1rem/1.55 "Open Sans", sans-serif }
+main { max-width: 43rem; margin: clamp(1rem, 6vh, 5rem) auto; padding: 0 1rem }
+header, footer, aside, .version, nav { display: flex; align-items: center; gap: .75rem }
+header { margin-bottom: 1.6rem }
+h1, h2 { margin: 0; line-height: 1.25; letter-spacing: -.035em }
+h1 { font-size: clamp(1.25rem, 5vw, 2rem) }
+h2 { font-size: 1.35rem }
+.models, footer, aside { color: #496070; font-size: .9rem }
+.models { margin-top: .25rem }
+nav { margin-left: auto; gap: 0 }
+nav a { font-size: .85rem; padding: .35rem .55rem; text-decoration: none; font-weight: 700 }
+nav [aria-current] { background: #d7e7ef; color: #153849; border-radius: .45rem }
+article { background: #fff; border: 1px solid #d5e0e6; border-radius: 1rem; box-shadow: 0 6px 25px #0f3f5610 }
+input, button, select { font: inherit; max-width: 100% }
+button, summary, select { cursor: pointer }
+button, summary { font-weight: 650 }
+button { background: none; border: none; color: #455e70 }
+button:disabled { opacity: .5; cursor: default }
+a, summary, [aria-selected=true] { color: #006795 }
+a:hover, summary:hover { color: #003e5b }
+#tabs { display: flex; border-bottom: 1px solid #dae3e9 }
+[role=tab] { flex: 1 1 auto; padding: 1.1rem .25rem; border-bottom: 3px solid transparent }
+[aria-selected=true] { border-color: #0076aa }
+section, #transfer, footer { padding: clamp(1rem, 5vw, 2rem) }
+section { padding-bottom: 1.1rem }
+.version { flex-wrap: wrap }
+.version a { font-size: .83rem; font-weight: 600 }
+.action { width: 100%; padding: .85rem; border-radius: .55rem; background: #006d9d; color: white; margin: .45rem 0 .65rem }
+.action:hover { background: #00537c }
+#restore { background: #a23c1c }
+.warning, esp-web-install-button > span { color: #903316 }
+esp-web-install-button:not(:defined) > * { display: none }
+esp-web-install-button:not(:defined)::before { content: "Loading USB installer… JavaScript required." }
+html[lang=de] esp-web-install-button:not(:defined)::before { content: "USB-Installer wird geladen … JavaScript erforderlich." }
+#image { display: block; width: 100%; padding: .8rem; border: 1px dashed #7e9aaa; border-radius: .5rem; margin-top: .4rem }
+#transfer { padding-top: 0; padding-bottom: 0 }
+#transfer:has(output:empty):has(progress[hidden]):has(p[hidden]) { display: none }
+#status { display: block; font-weight: 600; margin-bottom: 1rem }
+progress { width: 100%; accent-color: #006d9d }
+section details { margin-top: .5rem; font-size: .94rem }
+summary { padding: .3rem 0 }
+footer { border-top: 1px solid #dae3e9; padding-block: 1rem; gap: .45rem }
+footer label { margin-right: auto }
+select { background: white; color: inherit; padding: .35rem; border: 1px solid #aebfcb; border-radius: .4rem }
+aside { align-items: baseline; justify-content: space-between; margin: 1rem .3rem; flex-wrap: wrap }
+aside details[open] { width: 100% }
+@media (max-width: 520px) {
+  main { padding: 0 .6rem }
+  header { gap: .4rem; margin-bottom: 1rem }
+  header img { width: 14vw; height: auto }
+  .models { font-size: .73rem }
+  nav a { padding: .35rem }
+  [role=tab] { font-size: clamp(.74rem, 3.5vw, .93rem) }
+  footer { font-size: .82rem }
+}
+#test-status { display: block; font-size: .94rem }
+#test-panel .warning { font-size: .9rem }
+.distances { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem }
+.distances div { padding: .8rem; background: #edf6fa; border-radius: .6rem }
+.distances strong { display: block; color: #00537c; font-size: 1.25rem }
+#readings { margin: 0 }
+#readings div { display: flex; justify-content: space-between; gap: .5rem; border-top: 1px solid #dae3e9; padding: .55rem 0 }
+#readings dd { margin: 0; font-weight: 600; text-align: right }
+@media (max-width: 520px) {
+  #tabs { display: grid; grid-template-columns: 1fr 1fr }
+  [role=tab] { padding: .65rem .25rem; font-size: .9rem }
+  #readings { font-size: .9rem }
+}
+#network { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; font-size: .94rem }
+#device-link { font-weight: 600 }
