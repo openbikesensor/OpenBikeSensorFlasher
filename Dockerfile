@@ -1,4 +1,4 @@
-FROM python:3.13-alpine AS builder
+FROM python:3.15-alpine AS builder
 WORKDIR /build
 COPY build.py release.json ./
 COPY public-html/ public-html/
